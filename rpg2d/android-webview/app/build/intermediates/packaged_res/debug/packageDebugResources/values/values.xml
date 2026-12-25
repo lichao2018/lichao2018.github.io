@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="deep_night">#06080D</color>
+    <color name="ember_gold">#FFF2CF</color>
+    <color name="ic_launcher_background">#140F1D</color>
+    <string name="app_name">Echoes of the Hollow</string>
+    <style name="Theme.EchoesOfTheHollow" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/deep_night</item>
+        <item name="android:navigationBarColor">@color/deep_night</item>
+        <item name="android:windowBackground">@color/deep_night</item>
+        <item name="colorSurface">@color/deep_night</item>
+        <item name="colorOnSurface">@color/ember_gold</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" ns1:targetApi="p">shortEdges</item>
+    </style>
+</resources>

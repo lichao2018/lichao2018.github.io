@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.EchoesOfTheHollow" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/deep_night</item>
+        <item name="android:navigationBarColor">@color/deep_night</item>
+        <item name="android:windowBackground">@color/deep_night</item>
+        <item name="colorSurface">@color/deep_night</item>
+        <item name="colorOnSurface">@color/ember_gold</item>
+    </style>
+</resources>

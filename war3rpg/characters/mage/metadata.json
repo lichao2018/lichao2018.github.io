@@ -1,0 +1,82 @@
+{
+  "group_id": "generated-mage",
+  "states": [
+    {
+      "folder": "Idle",
+      "character": {
+        "name": "Idle",
+        "prompt": "an elderly human archmage in purple robe with gold trim, pointed hat, glowing blue crystal staff",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "directions": 8,
+        "view": "low top-down"
+      },
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-west": "Idle/rotations/south-west.png",
+          "west": "Idle/rotations/west.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "north": "Idle/rotations/north.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "east": "Idle/rotations/east.png",
+          "south-east": "Idle/rotations/south-east.png"
+        }
+      }
+    },
+    {
+      "folder": "attack",
+      "character": {
+        "name": "attack",
+        "prompt": "an elderly human archmage in purple robe with gold trim, pointed hat, glowing blue crystal staff",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "directions": 8,
+        "view": "low top-down"
+      },
+      "frames": {
+        "rotations": {
+          "south": "attack/rotations/south.png",
+          "south-west": "attack/rotations/south-west.png",
+          "west": "attack/rotations/west.png",
+          "north-west": "attack/rotations/north-west.png",
+          "north": "attack/rotations/north.png",
+          "north-east": "attack/rotations/north-east.png",
+          "east": "attack/rotations/east.png",
+          "south-east": "attack/rotations/south-east.png"
+        }
+      }
+    },
+    {
+      "folder": "move",
+      "character": {
+        "name": "move",
+        "prompt": "an elderly human archmage in purple robe with gold trim, pointed hat, glowing blue crystal staff",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "directions": 8,
+        "view": "low top-down"
+      },
+      "frames": {
+        "rotations": {
+          "south": "move/rotations/south.png",
+          "south-west": "move/rotations/south-west.png",
+          "west": "move/rotations/west.png",
+          "north-west": "move/rotations/north-west.png",
+          "north": "move/rotations/north.png",
+          "north-east": "move/rotations/north-east.png",
+          "east": "move/rotations/east.png",
+          "south-east": "move/rotations/south-east.png"
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-24"
+}

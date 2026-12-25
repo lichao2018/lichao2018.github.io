@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101a3b" />
+    <title>泡泡远征 · Bubble Quest</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel">
+        <header class="topbar">
+          <div class="brand"><span class="brand-orb">●</span><span>泡泡远征</span></div>
+          <div class="score-wrap"><small>得分</small><strong id="score">00000</strong></div>
+          <button id="restartBtn" class="icon-button" aria-label="重新开始">↻</button>
+        </header>
+
+        <div id="gameStage" class="stage" aria-label="泡泡龙游戏区域">
+          <canvas id="gameCanvas"></canvas>
+          <div class="stage-shine shine-one"></div>
+          <div class="stage-shine shine-two"></div>
+          <div id="message" class="game-message hidden"></div>
+        </div>
+
+        <footer class="game-footer">
+          <div class="next-bubble"><span>下一个</span><div id="nextBubble" class="mini-bubble color-1"></div></div>
+          <div class="aim-tip"><span>拖动瞄准</span><b>松手发射</b></div>
+          <div class="shots"><span>剩余</span><strong id="shots">25</strong></div>
+        </footer>
+      </section>
+
+      <aside class="config-panel">
+        <div class="config-heading">
+          <div><p class="eyebrow">LEVEL LAB</p><h1>本地关卡配置</h1></div>
+          <button id="toggleConfig" class="close-config" aria-label="收起配置">×</button>
+        </div>
+        <p class="intro">粘贴二维数组，保存后立即重开本局。每项为 <code>[泡泡, 第一层, 第二层, 第三层]</code>。</p>
+        <textarea id="configInput" spellcheck="false" aria-label="关卡二维数组配置"></textarea>
+        <div id="configError" class="config-error" role="alert"></div>
+        <div class="config-actions">
+          <button id="loadSampleBtn" class="button secondary">示例关卡</button>
+          <button id="applyConfigBtn" class="button primary">应用配置</button>
+        </div>
+        <div class="legend">
+          <h2>数字说明</h2>
+          <div class="legend-row"><span class="legend-key">泡泡</span><span><b>0</b> 空位　<b>1–6</b> 六种颜色</span></div>
+          <div class="legend-row"><span class="legend-key">障碍</span><span><b>0</b> 无　<b>1</b> 冰冻　<b>2</b> 木箱　<b>3</b> 藤蔓</span></div>
+          <p class="small-note">障碍按层由外到内消除；同色连成 3 个或以上时，每次消除会优先剥除一层障碍，三层都清空后泡泡才会消失。</p>
+        </div>
+      </aside>
+    </main>
+    <button id="openConfig" class="config-fab" aria-label="打开关卡配置">⚙ 配置</button>
+    <script src="./game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "group_id": "9aeb0baa-b98d-4fbd-88c4-0c1452b92276",
+  "states": [
+    {
+      "character": {
+        "id": "5c3cd459-d48e-482c-b867-70d7d45b39d9",
+        "name": "Idle",
+        "prompt": "a cyberpunk hacker girl with neon pink hair, a black jacket and glowing goggles",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-23T09:30:13.522450+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-23T09:34:52.547316"
+}

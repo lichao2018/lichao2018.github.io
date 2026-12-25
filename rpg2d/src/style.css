@@ -18,10 +18,14 @@ html,
 body {
   margin: 0;
   min-height: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
   min-height: 100vh;
+  overscroll-behavior: none;
+  touch-action: none;
 }
 
 button,
@@ -38,68 +42,22 @@ h1 {
 
 #app {
   min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
 }
 
 .shell {
-  width: min(1200px, calc(100vw - 32px));
+  width: min(1200px, calc(100vw - 16px));
   margin: 0 auto;
-  padding: 32px 0 40px;
-}
-
-.masthead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
-  align-items: end;
-  margin-bottom: 24px;
-}
-
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.28em;
-  font-size: 0.75rem;
-  color: #c4b38a;
-  margin-bottom: 10px;
-}
-
-.masthead h1 {
-  font-size: clamp(2.4rem, 6vw, 4.8rem);
-  line-height: 0.95;
-  color: #fff2cf;
-}
-
-.subtitle {
-  max-width: 62ch;
-  margin-top: 14px;
-  color: rgba(243, 234, 216, 0.82);
-  font-size: 1.05rem;
-}
-
-.legend {
-  display: grid;
-  gap: 8px;
-  padding: 16px 18px;
-  min-width: 240px;
-  border: 1px solid rgba(255, 226, 166, 0.16);
-  border-radius: 18px;
-  background: rgba(13, 18, 28, 0.65);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
-  backdrop-filter: blur(10px);
-}
-
-.legend p {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 0.95rem;
-}
-
-.legend span {
-  color: #ffd27a;
+  padding: 8px 0 18px;
+  height: 100%;
 }
 
 .game-frame {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border-radius: 28px;
   overflow: hidden;
   border: 1px solid rgba(255, 223, 156, 0.18);
@@ -107,12 +65,163 @@ h1 {
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
 }
 
+.status-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(8, 11, 18, 0.88);
+  border-bottom: 1px solid rgba(255, 223, 156, 0.16);
+  backdrop-filter: blur(8px);
+  z-index: 2;
+}
+
+.stat-item {
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.menu-toggle {
+  position: absolute;
+  top: 62px;
+  left: 18px;
+  z-index: 3;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 223, 156, 0.2);
+  background: rgba(8, 11, 18, 0.82);
+  color: #fff6dd;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}
+
+.game-menu {
+  position: absolute;
+  top: 106px;
+  left: 18px;
+  z-index: 3;
+  width: min(320px, calc(100% - 36px));
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(8, 11, 18, 0.9);
+  border: 1px solid rgba(255, 223, 156, 0.16);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(10px);
+}
+
+.menu-title {
+  color: #fff2cf;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.menu-subtitle {
+  margin-top: 6px;
+  margin-bottom: 12px;
+  color: #b8a787;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.menu-list {
+  display: grid;
+  gap: 8px;
+}
+
+.menu-list p {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  color: #f3ead8;
+  font-size: 0.95rem;
+}
+
+.menu-list span {
+  color: #ffd27a;
+}
+
 #game {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  flex: 1;
   aspect-ratio: 16 / 9;
   background: transparent;
+  touch-action: none;
+}
+
+.mobile-controls {
+  display: none;
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.control-cluster {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+}
+
+.action-cluster {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.touch-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 223, 156, 0.18);
+  color: #fff6dd;
+  background: linear-gradient(180deg, rgba(17, 23, 36, 0.58), rgba(8, 11, 18, 0.62));
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
+  touch-action: none;
+}
+
+.touch-btn:active {
+  transform: translateY(1px) scale(0.98);
+  background: linear-gradient(180deg, rgba(38, 52, 77, 0.76), rgba(12, 17, 26, 0.8));
+}
+
+.move-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  font-size: 2rem;
+}
+
+.action-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.jump-btn {
+  border-color: rgba(255, 225, 148, 0.34);
+}
+
+.dash-btn {
+  border-color: rgba(126, 214, 255, 0.32);
+}
+
+.attack-btn {
+  border-color: rgba(255, 149, 112, 0.34);
+}
+
+.skill-btn {
+  border-color: rgba(255, 111, 172, 0.34);
 }
 
 .overlay {
@@ -126,37 +235,9 @@ h1 {
   backdrop-filter: blur(8px);
 }
 
-.top-left {
-  top: 18px;
-  left: 18px;
-}
-
-.top-right {
-  top: 18px;
-  right: 18px;
-}
-
-.top-center {
-  top: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  min-width: 220px;
-}
-
-.bottom-left {
-  bottom: 94px;
-  left: 18px;
-}
-
-.bottom-right {
-  bottom: 94px;
-  right: 18px;
-}
-
 .label {
   margin-bottom: 4px;
-  font-size: 0.72rem;
+  font-size: 0.62rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: #b8a787;
@@ -164,7 +245,10 @@ h1 {
 
 .value {
   color: #fff6dd;
-  font-size: 1rem;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .narrow {
@@ -172,9 +256,10 @@ h1 {
 }
 
 .banner {
+  display: none;
   position: absolute;
   left: 50%;
-  bottom: 28px;
+  bottom: 112px;
   transform: translateX(-50%);
   width: min(640px, calc(100% - 36px));
   padding: 14px 18px;
@@ -188,35 +273,30 @@ h1 {
 
 @media (max-width: 900px) {
   .shell {
-    width: min(100vw - 20px, 1200px);
-    padding-top: 18px;
+    width: min(100vw - 12px, 1200px);
+    padding: 6px 0 8px;
   }
 
-  .masthead {
-    grid-template-columns: 1fr;
+  .status-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
   }
 
-  .legend {
-    min-width: 0;
-  }
-
-  .overlay {
-    min-width: 0;
-    max-width: none;
-    width: calc(50% - 24px);
-    padding: 10px 12px;
+  .stat-item {
+    padding: 5px 6px;
   }
 
   .label {
-    font-size: 0.62rem;
+    font-size: 0.56rem;
   }
 
   .value {
-    font-size: 0.88rem;
+    font-size: 0.72rem;
   }
 
   .banner {
-    bottom: 12px;
+    bottom: 104px;
     padding: 12px 14px;
     font-size: 0.92rem;
   }
@@ -224,46 +304,88 @@ h1 {
 
 @media (max-width: 640px) {
   .shell {
-    width: calc(100vw - 12px);
+    width: 100vw;
+    padding: 0;
   }
 
   .game-frame {
-    border-radius: 20px;
-  }
-
-  .overlay {
-    position: static;
-    width: 100%;
     border-radius: 0;
-    border-left: none;
-    border-right: none;
-    background: rgba(7, 9, 15, 0.9);
+    border: 0;
+    height: 100vh;
   }
 
-  .game-frame {
-    display: grid;
+  .status-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 5px 4px;
   }
 
-  .top-left,
-  .top-center,
-  .top-right,
-  .bottom-left,
-  .bottom-right {
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    transform: none;
+  .stat-item {
+    padding: 4px 5px;
+    border-radius: 8px;
   }
 
-  #game {
-    order: -1;
+  .label {
+    font-size: 0.5rem;
+    margin-bottom: 2px;
+    letter-spacing: 0.14em;
+  }
+
+  .value {
+    font-size: 0.66rem;
   }
 
   .banner {
-    position: static;
-    transform: none;
-    width: 100%;
-    border-radius: 0 0 20px 20px;
+    bottom: 98px;
+    width: calc(100% - 20px);
+    border-radius: 16px;
+    font-size: 0.82rem;
+    padding: 9px 10px;
+  }
+
+  .menu-toggle {
+    top: 50px;
+    left: 10px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+
+  .game-menu {
+    top: 90px;
+    left: 10px;
+    width: calc(100% - 20px);
+  }
+
+  .mobile-controls {
+    display: grid;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .control-cluster {
+    gap: 10px;
+  }
+
+  .action-cluster {
+    justify-content: flex-end;
+  }
+
+  .move-btn {
+    width: 68px;
+    height: 68px;
+  }
+
+  .action-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 1rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .mobile-controls {
+    display: grid;
   }
 }

@@ -98,7 +98,6 @@ type HudBindings = {
   canvas: HTMLCanvasElement
   areaName: HTMLParagraphElement
   bossHealth: HTMLParagraphElement
-  objective: HTMLParagraphElement
   health: HTMLParagraphElement
   abilities: HTMLParagraphElement
   hint: HTMLDivElement
@@ -130,16 +129,24 @@ class InputState {
   private readonly down = new Set<string>()
   private readonly pressed = new Set<string>()
 
-  private readonly handleKeyDown = (event: KeyboardEvent) => {
-    if (!this.down.has(event.code)) {
-      this.pressed.add(event.code)
+  private press(code: string): void {
+    if (!this.down.has(code)) {
+      this.pressed.add(code)
     }
 
-    this.down.add(event.code)
+    this.down.add(code)
+  }
+
+  private release(code: string): void {
+    this.down.delete(code)
+  }
+
+  private readonly handleKeyDown = (event: KeyboardEvent) => {
+    this.press(event.code)
   }
 
   private readonly handleKeyUp = (event: KeyboardEvent) => {
-    this.down.delete(event.code)
+    this.release(event.code)
   }
 
   private readonly handleBlur = () => {
@@ -151,6 +158,32 @@ class InputState {
     window.addEventListener('keydown', this.handleKeyDown)
     window.addEventListener('keyup', this.handleKeyUp)
     window.addEventListener('blur', this.handleBlur)
+
+    const touchButtons = document.querySelectorAll<HTMLElement>('[data-input-code]')
+
+    for (const button of touchButtons) {
+      const code = button.dataset.inputCode
+
+      if (!code) {
+        continue
+      }
+
+      const handlePress = (event: Event) => {
+        event.preventDefault()
+        this.press(code)
+      }
+
+      const handleRelease = (event: Event) => {
+        event.preventDefault()
+        this.release(code)
+      }
+
+      button.addEventListener('pointerdown', handlePress)
+      button.addEventListener('pointerup', handleRelease)
+      button.addEventListener('pointercancel', handleRelease)
+      button.addEventListener('pointerleave', handleRelease)
+      button.addEventListener('contextmenu', (event) => event.preventDefault())
+    }
   }
 
   isDown(code: string): boolean {
@@ -980,7 +1013,7 @@ class MetroidvaniaGame {
 
   private updateCamera(deltaSeconds: number): void {
     const targetX = clamp(this.player.x + this.player.w * 0.5 - VIEW_WIDTH * 0.5, 0, this.world.width - VIEW_WIDTH)
-    const targetY = clamp(this.player.y + this.player.h * 0.5 - VIEW_HEIGHT * 0.58, 0, this.world.height - VIEW_HEIGHT)
+    const targetY = clamp(this.player.y + this.player.h * 0.5 - VIEW_HEIGHT * 0.52, 0, this.world.height - VIEW_HEIGHT)
 
     this.cameraX = moveTowards(this.cameraX, targetX, 1500 * deltaSeconds)
     this.cameraY = moveTowards(this.cameraY, targetY, 1200 * deltaSeconds)
@@ -991,7 +1024,6 @@ class MetroidvaniaGame {
     this.hud.bossHealth.textContent = getBossStatus(this.world.boss, this.player)
     this.hud.health.textContent = `${this.player.hp} / ${this.player.maxHp}`
     this.hud.abilities.textContent = getAbilityText(this.player)
-    this.hud.objective.textContent = this.won ? 'Beacon restored. You reached the end of the prototype.' : getObjectiveText(this.player, this.world.boss)
     this.hud.hint.textContent = this.messageTimer > 0 || this.won ? this.messageText : getAmbientHint(this.player, this.world.boss)
   }
 
@@ -1608,26 +1640,6 @@ function getAbilityText(player: Player): string {
   }
 
   return abilities.length > 0 ? abilities.join(' / ') : 'None'
-}
-
-function getObjectiveText(player: Player, boss: Boss): string {
-  if (!player.hasDash) {
-    return 'Reach the shrine above the ruins.'
-  }
-
-  if (!player.hasDoubleJump) {
-    return 'Dash through the phase gate and claim the Wing Sigil.'
-  }
-
-  if (!player.hasSunThread && !boss.awake) {
-    return 'Search the ascent for an optional relic, then face Aurex.'
-  }
-
-  if (boss.hp > 0) {
-    return 'Break Aurex open in the arena, then climb the tower to the beacon.'
-  }
-
-  return 'Take the wind bridges and climb to the beacon.'
 }
 
 function getAmbientHint(player: Player, boss: Boss): string {

@@ -1,0 +1,36 @@
+{
+  "group_id": "9aeb0baa-b98d-4fbd-88c4-0c1452b92276",
+  "states": [
+    {
+      "character": {
+        "id": "13c2f7bd-f25f-46d9-ae77-ed28385e722b",
+        "name": "attack",
+        "prompt": "a cyberpunk hacker girl with neon pink hair, a black jacket and glowing goggles",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-23T09:33:23.021821+00:00"
+      },
+      "folder": "attack",
+      "frames": {
+        "rotations": {
+          "south": "attack/rotations/south.png",
+          "south-east": "attack/rotations/south-east.png",
+          "east": "attack/rotations/east.png",
+          "north-east": "attack/rotations/north-east.png",
+          "north": "attack/rotations/north.png",
+          "north-west": "attack/rotations/north-west.png",
+          "west": "attack/rotations/west.png",
+          "south-west": "attack/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-23T09:35:05.221776"
+}
